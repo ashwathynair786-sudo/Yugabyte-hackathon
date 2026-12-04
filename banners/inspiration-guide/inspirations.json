@@ -1,0 +1,62 @@
+[
+ {
+  "n": 1,
+  "theme": "One Memory, Every Coding Agent",
+  "idea": "Canon",
+  "tagline": "Team memory for every coding agent",
+  "notes": []
+ },
+ {
+  "n": 2,
+  "theme": "Never Solve It Twice",
+  "idea": "Recall Desk",
+  "tagline": "Support agents that never solve the same problem twice",
+  "notes": []
+ },
+ {
+  "n": 3,
+  "theme": "Remember the Attacker",
+  "idea": "Tripwire",
+  "tagline": "Detection agents that share what they've seen",
+  "notes": []
+ },
+ {
+  "n": 4,
+  "theme": "Campaigns That Know the Customer",
+  "idea": "Cohort",
+  "tagline": "A campaign team of agents that shares one view of the customer",
+  "notes": []
+ },
+ {
+  "n": 5,
+  "theme": "The Planner That Remembers",
+  "idea": "Hearth",
+  "tagline": "A household financial planner that remembers your whole story",
+  "notes": [
+   "For education and demonstration only. Not financial advice. Synthetic data only."
+  ]
+ },
+ {
+  "n": 6,
+  "theme": "Patient Context, Governed",
+  "idea": "CareThread",
+  "tagline": "Governed patient context for every member of the care team",
+  "notes": [
+   "Synthetic data only. Not for clinical use."
+  ]
+ },
+ {
+  "n": 7,
+  "theme": "Show Your Work",
+  "idea": "Glassbox",
+  "tagline": "Loan pre-screening agents that can explain every decision in 2 minutes",
+  "notes": []
+ },
+ {
+  "n": 8,
+  "theme": "Do More With Fewer Tokens",
+  "idea": "Thrift",
+  "tagline": "A measured test of Meko's token-efficiency claim",
+  "notes": []
+ }
+]
