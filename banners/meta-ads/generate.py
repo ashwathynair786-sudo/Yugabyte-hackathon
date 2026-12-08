@@ -14,11 +14,12 @@ BANNERS = os.path.dirname(HERE)
 #   style "swirl": brand fluid texture, ContextCon logo on top, no button
 #   style "swirlcta": swirl layout + urgency line and Start building free button
 #   style "swirlprize": swirl layout + a $10,000 prize pool card
+#   style "photoprize": builder photo background, sentence-case headline, prize card
 #   style "photo": builder cutout image bottom-right, ContextCon logo on top, no button
 SETS = [
     ("set1", "$10,000", "prize money for a project you would build anyway.", "robot"),
     ("set2", "Your AI agent isn’t dumb.", "It’s drowning in context.", "swirlcta"),
-    ("set4", "Not here to replace your agent.", "Here to pay you to build a better one.", "swirlprize"),
+    ("set4", "Not here to replace your agent.", "Here to pay you to build a better one.", "photoprize"),
     ("set3", 'Go from <span class="from">“I use AI”</span>', '<span class="line2">to <span class="goal">“I build AI agents.”</span></span>', "photo"),
 ]
 
@@ -366,6 +367,41 @@ SWIRLPRIZE_CSS = {
 }
 
 
+# ---- photoprize style: full background photo, sentence-case headline, prize card ----
+PHOTOBG = '<div class="bgimg" aria-hidden="true"></div>'
+PHOTOPRIZE_BASE = """
+.bgimg{position:absolute;background:url(../assets/builder-laptop-neon.jpg) center/cover no-repeat}
+.bgimg::after{content:'';position:absolute;inset:0}
+.hook{text-transform:none;letter-spacing:-.025em}
+.hook .lead{line-height:1.05}
+.hook .rest{line-height:1.02}
+"""
+PHOTOPRIZE_CSS = {
+    "square": """
+.bgimg{left:330px;top:0;width:1080px;height:1080px}
+.bgimg::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 22%,rgba(0,0,0,.55) 42%,rgba(0,0,0,0) 62%),
+  linear-gradient(0deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 22%)}
+.hook{width:640px}
+.hook .lead{font-size:60px}
+.hook .rest{margin-top:16px;font-size:86px}
+""",
+    "landscape": """
+.bgimg{left:860px;top:0;width:1080px;height:1080px}
+.bgimg::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.85) 14%,rgba(0,0,0,.35) 34%,rgba(0,0,0,0) 52%),
+  linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 20%)}
+.hook{width:940px}
+.hook .lead{font-size:70px}
+.hook .rest{margin-top:18px;font-size:104px}
+""",
+    "story": """
+.bgimg{left:-60px;top:820px;width:1260px;height:1260px}
+.bgimg::after{background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.7) 14%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 46%,rgba(0,0,0,.88) 58%,#000 72%)}
+.hook .lead{font-size:74px}
+.hook .rest{margin-top:20px;font-size:108px}
+""",
+}
+
+
 # ---- photo style: transparent builder cutout anchored bottom-right ----
 PHOTO_BASE = """
 .glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(120,89,254,.42),rgba(74,53,162,.18) 55%,rgba(0,0,0,0))}
@@ -443,6 +479,9 @@ for set_id, lead, rest, style in SETS:
         elif style == "swirlprize":
             body = SWIRL_BODY.format(tex=texture(kind), meko=MEKO, he=HE, cc=CC, lead=lead, rest=rest) + "\n    " + PRIZE
             layout = SWIRL_CSS[kind] + SWIRLPRIZE_BASE + SWIRLPRIZE_CSS[kind]
+        elif style == "photoprize":
+            body = SWIRL_BODY.replace("{tex}", PHOTOBG).format(meko=MEKO, he=HE, cc=CC, lead=lead, rest=rest) + "\n    " + PRIZE
+            layout = SWIRL_CSS[kind] + SWIRLPRIZE_BASE + SWIRLPRIZE_CSS[kind] + PHOTOPRIZE_BASE + PHOTOPRIZE_CSS[kind]
         elif style == "photo":
             body = PHOTO_BODY.format(meko=MEKO, he=HE, cc=CC, lead=lead, rest=rest)
             layout = PHOTO_BASE + PHOTO_CSS[kind]

@@ -68,6 +68,19 @@ body{min-height:100vh;display:grid;place-items:center;-webkit-font-smoothing:ant
 .powered{position:absolute;right:72px;bottom:86px;font-size:16px;padding:12px 24px 12px 20px}
 .powered .k{font-size:14px}.powered img{height:26px}
 
+.bgimg{position:absolute;background:url(../assets/builder-laptop-neon.jpg) center/cover no-repeat}
+.bgimg::after{content:'';position:absolute;inset:0}
+.hook{text-transform:none;letter-spacing:-.025em}
+.hook .lead{line-height:1.05}
+.hook .rest{line-height:1.02}
+
+.bgimg{left:860px;top:0;width:1080px;height:1080px}
+.bgimg::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.85) 14%,rgba(0,0,0,.35) 34%,rgba(0,0,0,0) 52%),
+  linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 20%)}
+.hook{width:940px}
+.hook .lead{font-size:70px}
+.hook .rest{margin-top:18px;font-size:104px}
+
 .ad{width:1920px;height:1080px}
 .stage{transform:scale(1.0)}
 </style>
@@ -75,29 +88,7 @@ body{min-height:100vh;display:grid;place-items:center;-webkit-font-smoothing:ant
 <body>
 <main class="ad" aria-label="ContextCon: Not here to replace your agent. Here to pay you to build a better one.">
   <div class="stage">
-    <svg class="tex" viewBox="0 0 2000 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g135" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#8ea8ff"/><stop offset=".35" stop-color="#7859fe"/>
-        <stop offset=".62" stop-color="#4a35a2"/><stop offset="1" stop-color="#20154f"/>
-      </linearGradient><filter id="marble" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.0022 0.005" numOctaves="2" seed="23" result="n"/>
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="260" xChannelSelector="R" yChannelSelector="G" result="d"/>
-        <feGaussianBlur in="d" stdDeviation="7"/>
-      </filter><linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0.48" stop-color="#fff" stop-opacity="0"/><stop offset="0.6" stop-color="#fff" stop-opacity="0.3"/><stop offset="0.8" stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="m"><rect x="0" y="0" width="2000" height="1200" fill="url(#fade)"/></mask></defs><g mask="url(#m)"><rect x="0" y="0" width="2000" height="1200" fill="url(#g135)" opacity=".18"/><g filter="url(#marble)">
-        <path d="M240 -240 C680 -130 1160 -290 1380 -100 S1760 0 2140 -80" stroke="#e9e6ff" stroke-width="30" fill="none" opacity="0.7"/>
-<path d="M240 -80 C680 30 1160 -130 1380 60 S1760 160 2140 80" stroke="#8ea8ff" stroke-width="90" fill="none" opacity="0.75"/>
-<path d="M240 70 C680 180 1160 20 1380 210 S1760 310 2140 230" stroke="#c9c2ff" stroke-width="26" fill="none" opacity="0.6"/>
-<path d="M240 180 C680 290 1160 130 1380 320 S1760 420 2140 340" stroke="#7859fe" stroke-width="150" fill="none" opacity="0.9"/>
-<path d="M240 350 C680 460 1160 300 1380 490 S1760 590 2140 510" stroke="#4a35a2" stroke-width="130" fill="none" opacity="0.95"/>
-<path d="M240 480 C680 590 1160 430 1380 620 S1760 720 2140 640" stroke="#b7a8ff" stroke-width="30" fill="none" opacity="0.55"/>
-<path d="M240 600 C680 710 1160 550 1380 740 S1760 840 2140 760" stroke="#5f46cd" stroke-width="120" fill="none" opacity="0.85"/>
-<path d="M240 760 C680 870 1160 710 1380 900 S1760 1000 2140 920" stroke="#20154f" stroke-width="170" fill="none" opacity="1"/>
-<path d="M240 940 C680 1050 1160 890 1380 1080 S1760 1180 2140 1100" stroke="#4a35a2" stroke-width="90" fill="none" opacity="0.8"/>
-<path d="M240 1100 C680 1210 1160 1050 1380 1240 S1760 1340 2140 1260" stroke="#20154f" stroke-width="160" fill="none" opacity="1"/>
-<path d="M260 0 C700 110 1180 -50 1400 140 S1780 240 2140 160" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.7"/>
-<path d="M260 270 C700 380 1180 220 1400 410 S1780 510 2140 430" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.55"/>
-<path d="M260 530 C700 640 1180 480 1400 670 S1780 770 2140 690" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.5"/>
-<path d="M260 870 C700 980 1180 820 1400 1010 S1780 1110 2140 1030" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.4"/>
-      </g></g></svg>
+    <div class="bgimg" aria-hidden="true"></div>
     <div class="cc"><img src="../assets/contextcon-logo-white.png" alt="ContextCon: Remember everything"></div>
     <p class="kicker">Worldwide virtual hackathon</p>
     <h1 class="hook"><span class="lead">Not here to replace your agent.</span><span class="rest">Here to pay you to build a better one.</span></h1>
