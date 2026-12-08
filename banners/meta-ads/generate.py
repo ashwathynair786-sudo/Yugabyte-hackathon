@@ -400,11 +400,13 @@ PHOTOPRIZE_CSS = {
 """,
     "story": """
 .bgimg{left:0;top:900px;width:1080px;height:1080px}
-.bgimg::after{background:radial-gradient(ellipse 32% 18% at 17% 67%,rgba(0,0,0,.88) 0%,rgba(0,0,0,.6) 55%,rgba(0,0,0,0) 100%),
+.bgimg::after{background:radial-gradient(ellipse 34% 16% at 17% 85%,rgba(0,0,0,.88) 0%,rgba(0,0,0,.6) 55%,rgba(0,0,0,0) 100%),
   linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 14%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 56%,rgba(0,0,0,.35) 66%,rgba(0,0,0,.5) 80%,rgba(0,0,0,.3) 100%)}
 .hook{top:540px;width:920px}
 .hook .lead{font-size:58px}
-.hook .rest{margin-top:34px;font-size:86px}
+.hook .rest{margin-top:30px;font-size:74px}
+.meko{top:auto;bottom:56px}
+.powered{top:auto;bottom:76px}
 .prizecard{top:1090px}
 """,
 }
@@ -444,7 +446,7 @@ ACT2_CSS = {
 .act2 .cta{font-size:28px;padding:0 34px}
 """,
     "story": """
-.act2{left:80px;top:900px;gap:26px}
+.act2{left:80px;top:860px;gap:26px}
 .act2 .row{flex-direction:column;align-items:stretch;gap:22px}
 .hurry{font-size:33px}
 .act2 .cta{font-size:34px;padding:26px 42px}
