@@ -12,10 +12,11 @@ BANNERS = os.path.dirname(HERE)
 # Each set: id, highlighted lead (lime), rest of the hook (white), style.
 #   style "robot": robot image + Claim your spot button
 #   style "swirl": brand fluid texture, ContextCon logo on top, no button
+#   style "swirlcta": swirl layout + urgency line and Start building free button
 #   style "photo": builder cutout image bottom-right, ContextCon logo on top, no button
 SETS = [
     ("set1", "$10,000", "prize money for a project you would build anyway.", "robot"),
-    ("set2", "$10,000", 'is split among builders. <span class="tail"><mark>Your name</mark> could be on it.</span>', "swirl"),
+    ("set2", "Your AI agent isn’t dumb.", "It’s drowning in context.", "swirlcta"),
     ("set3", 'Go from <span class="from">“I use AI”</span>', '<span class="line2">to <span class="goal">“I build AI agents.”</span></span>', "photo"),
 ]
 
@@ -234,6 +235,73 @@ SWIRL_BODY = """
     <p class="powered"><span class="k">Powered by</span>{he}</p>"""
 
 
+# ---- swirlcta style: swirl layout with an urgency line and a CTA button ----
+URGENT = '<p class="urgent"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>Only a few days left to build</p>'
+START = '<a class="cta" href="#">Start building free <span aria-hidden="true">&rarr;</span></a>'
+
+SWIRLCTA_BASE = """
+.hook .lead{color:var(--white);line-height:1}
+.hook .rest{color:var(--lime);line-height:.95;text-wrap:balance}
+.act{position:absolute;display:flex;flex-direction:column;align-items:flex-start}
+.urgent{margin:0;display:inline-flex;align-items:center;gap:.6em;font-family:var(--mono);font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--lime);background:rgba(0,0,0,.55);border:1.5px solid rgba(199,242,82,.55);border-radius:999px}
+.urgent svg{width:1.4em;height:1.4em;flex:none}
+.cta{box-shadow:0 .6em 1.6em rgba(95,70,205,.45)}
+"""
+
+SWIRLCTA_CSS = {
+    "square": """
+.stage{width:1080px;height:1080px}
+.tex{position:absolute;inset:0;width:1080px;height:1080px;display:block}
+.cc{position:absolute;left:72px;top:72px;width:400px}
+.kicker{position:absolute;left:74px;top:196px;font-size:16px}
+.hook{position:absolute;left:72px;top:282px;width:760px}
+.hook .lead{font-size:62px}
+.hook .rest{margin-top:16px;font-size:112px}
+.act{left:72px;top:690px;gap:26px}
+.urgent{font-size:17px;padding:12px 22px 12px 16px}
+.cta{font-size:30px;padding:22px 38px}
+.meko{position:absolute;left:72px;bottom:60px;width:170px}
+.powered{position:absolute;right:64px;bottom:74px;font-size:15px;padding:10px 20px 10px 18px}
+.powered .k{font-size:13px}.powered img{height:22px}
+""",
+    "landscape": """
+.stage{width:1920px;height:1080px}
+.tex{position:absolute;inset:0;width:1920px;height:1080px;display:block}
+.cc{position:absolute;left:110px;top:90px;width:460px}
+.kicker{position:absolute;left:112px;top:232px;font-size:17px}
+.hook{position:absolute;left:110px;top:318px;width:1060px}
+.hook .lead{font-size:74px}
+.hook .rest{margin-top:18px;font-size:132px}
+.act{left:110px;top:722px;flex-direction:row;align-items:center;gap:30px}
+.urgent{font-size:18px;padding:14px 24px 14px 18px}
+.cta{font-size:32px;padding:24px 42px}
+.meko{position:absolute;left:110px;bottom:72px;width:200px}
+.powered{position:absolute;right:72px;bottom:86px;font-size:16px;padding:12px 24px 12px 20px}
+.powered .k{font-size:14px}.powered img{height:26px}
+""",
+    # Meta story/reels safe zone: content clear of top ~14% and bottom ~20%
+    "story": """
+.stage{width:1080px;height:1920px}
+.tex{position:absolute;left:0;bottom:0;width:1080px;height:1120px;display:block}
+.cc{position:absolute;left:80px;top:280px;width:520px}
+.kicker{position:absolute;left:82px;top:442px;font-size:19px}
+.hook{position:absolute;left:80px;top:540px;width:920px}
+.hook .lead{font-size:76px}
+.hook .rest{margin-top:20px;font-size:132px}
+.act{left:80px;top:1060px;gap:30px}
+.urgent{font-size:19px;padding:13px 24px 13px 18px}
+.cta{font-size:36px;padding:26px 46px}
+.meko{position:absolute;left:80px;top:1440px;width:200px}
+.powered{position:absolute;right:80px;top:1466px;font-size:15px;padding:10px 20px 10px 18px}
+.powered .k{font-size:13px}.powered img{height:22px}
+""",
+}
+
+SWIRLCTA_BODY = SWIRL_BODY + """
+    <div class="act">{urgent}{cta}</div>"""
+
+
 # ---- photo style: transparent builder cutout anchored bottom-right ----
 PHOTO_BASE = """
 .glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(120,89,254,.42),rgba(74,53,162,.18) 55%,rgba(0,0,0,0))}
@@ -304,6 +372,10 @@ for set_id, lead, rest, style in SETS:
         if style == "swirl":
             body = SWIRL_BODY.format(tex=texture(kind), meko=MEKO, he=HE, cc=CC, lead=lead, rest=rest)
             layout = SWIRL_CSS[kind]
+        elif style == "swirlcta":
+            body = SWIRLCTA_BODY.format(tex=texture(kind), meko=MEKO, he=HE, cc=CC, lead=lead, rest=rest,
+                                        urgent=URGENT, cta=START)
+            layout = SWIRL_CSS[kind] + SWIRLCTA_BASE + SWIRLCTA_CSS[kind]
         elif style == "photo":
             body = PHOTO_BODY.format(meko=MEKO, he=HE, cc=CC, lead=lead, rest=rest)
             layout = PHOTO_BASE + PHOTO_CSS[kind]
