@@ -386,7 +386,7 @@ PHOTOPRIZE_CSS = {
   linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 20%)}
 .hook{top:280px;width:820px}
 .hook .lead{font-size:50px}
-.hook .rest{margin-top:32px;font-size:84px}
+.hook .rest{margin-top:30px;font-size:72px}
 .prizecard{top:690px}
 """,
     "landscape": """
@@ -395,7 +395,7 @@ PHOTOPRIZE_CSS = {
   linear-gradient(0deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 18%)}
 .hook{top:300px;width:1000px}
 .hook .lead{font-size:56px}
-.hook .rest{margin-top:32px;font-size:96px}
+.hook .rest{margin-top:30px;font-size:84px}
 .prizecard{top:724px}
 """,
     "story": """
@@ -426,7 +426,7 @@ ACT2_BASE = """
 """
 ACT2_CSS = {
     "square": """
-.act2{left:72px;top:640px;gap:22px}
+.act2{left:72px;top:610px;gap:22px}
 .act2 .row{gap:20px}
 .hurry{font-size:27px}
 .prizecard{font-size:22px;padding:14px 24px 14px 18px;gap:16px}
@@ -436,7 +436,7 @@ ACT2_CSS = {
 .act2 .cta{font-size:25px;padding:0 28px}
 """,
     "landscape": """
-.act2{left:110px;top:690px;gap:24px}
+.act2{left:110px;top:664px;gap:24px}
 .act2 .row{gap:22px}
 .hurry{font-size:30px}
 .prizecard{font-size:24px;padding:16px 28px 16px 20px;gap:18px}
