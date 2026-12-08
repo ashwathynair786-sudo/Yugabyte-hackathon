@@ -13,10 +13,12 @@ BANNERS = os.path.dirname(HERE)
 #   style "robot": robot image + Claim your spot button
 #   style "swirl": brand fluid texture, ContextCon logo on top, no button
 #   style "swirlcta": swirl layout + urgency line and Start building free button
+#   style "swirlprize": swirl layout + a $10,000 prize pool card
 #   style "photo": builder cutout image bottom-right, ContextCon logo on top, no button
 SETS = [
     ("set1", "$10,000", "prize money for a project you would build anyway.", "robot"),
     ("set2", "Your AI agent isn’t dumb.", "It’s drowning in context.", "swirlcta"),
+    ("set4", "Not here to replace your agent.", "Here to pay you to build a better one.", "swirlprize"),
     ("set3", 'Go from <span class="from">“I use AI”</span>', '<span class="line2">to <span class="goal">“I build AI agents.”</span></span>', "photo"),
 ]
 
@@ -302,6 +304,68 @@ SWIRLCTA_BODY = SWIRL_BODY + """
     <div class="act">{urgent}{cta}</div>"""
 
 
+# ---- swirlprize style: swirl layout with a prize pool card ----
+PRIZE = ('<div class="prizecard"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" '
+         'stroke-linecap="round" stroke-linejoin="round"><path d="M15 6h18v12a9 9 0 0 1-18 0z"/><path d="M15 10H8v4a7 7 0 0 0 7 7"/>'
+         '<path d="M33 10h7v4a7 7 0 0 1-7 7"/><path d="M24 27v7"/><path d="M17 42h14l-2-8H19z"/></svg>'
+         '<span class="pv">$10,000</span><span class="pk">Prize<br>pool</span></div>')
+
+SWIRLPRIZE_BASE = """
+.hook .lead{color:var(--white);line-height:1.02;text-wrap:balance}
+.hook .rest{color:var(--lime);line-height:.98;text-wrap:balance}
+.prizecard{position:absolute;display:inline-flex;align-items:center;background:rgba(18,16,23,.92);border:2px solid rgba(199,242,82,.7);
+  border-radius:.45em;box-shadow:0 .5em 1.4em rgba(0,0,0,.45)}
+.prizecard svg{flex:none;color:var(--lime)}
+.prizecard .pv{font-family:'Bloka',var(--sans);font-weight:700;letter-spacing:-.0225em;color:var(--lime);line-height:1}
+.prizecard .pk{font-family:var(--mono);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--white);line-height:1.25}
+"""
+
+SWIRLPRIZE_CSS = {
+    "square": """
+.cc{position:absolute;left:72px;top:72px;width:400px}
+.kicker{position:absolute;left:74px;top:196px;font-size:16px}
+.hook{position:absolute;left:72px;top:276px;width:780px}
+.hook .lead{font-size:58px}
+.hook .rest{margin-top:18px;font-size:92px}
+.prizecard{left:72px;top:720px;font-size:26px;padding:18px 30px 18px 22px;gap:20px}
+.prizecard svg{width:52px;height:52px}
+.prizecard .pv{font-size:82px}
+.prizecard .pk{font-size:18px}
+.meko{position:absolute;left:72px;bottom:60px;width:170px}
+.powered{position:absolute;right:64px;bottom:74px;font-size:15px;padding:10px 20px 10px 18px}
+.powered .k{font-size:13px}.powered img{height:22px}
+""",
+    "landscape": """
+.cc{position:absolute;left:110px;top:90px;width:460px}
+.kicker{position:absolute;left:112px;top:232px;font-size:17px}
+.hook{position:absolute;left:110px;top:310px;width:1080px}
+.hook .lead{font-size:68px}
+.hook .rest{margin-top:20px;font-size:108px}
+.prizecard{left:110px;top:716px;font-size:28px;padding:18px 34px 18px 24px;gap:22px}
+.prizecard svg{width:56px;height:56px}
+.prizecard .pv{font-size:88px}
+.prizecard .pk{font-size:19px}
+.meko{position:absolute;left:110px;bottom:72px;width:200px}
+.powered{position:absolute;right:72px;bottom:86px;font-size:16px;padding:12px 24px 12px 20px}
+.powered .k{font-size:14px}.powered img{height:26px}
+""",
+    "story": """
+.cc{position:absolute;left:80px;top:280px;width:520px}
+.kicker{position:absolute;left:82px;top:442px;font-size:19px}
+.hook{position:absolute;left:80px;top:530px;width:920px}
+.hook .lead{font-size:72px}
+.hook .rest{margin-top:22px;font-size:112px}
+.prizecard{left:80px;top:1110px;font-size:30px;padding:22px 38px 22px 26px;gap:24px}
+.prizecard svg{width:62px;height:62px}
+.prizecard .pv{font-size:100px}
+.prizecard .pk{font-size:21px}
+.meko{position:absolute;left:80px;top:1578px;width:200px}
+.powered{position:absolute;right:80px;top:1604px;font-size:15px;padding:10px 20px 10px 18px}
+.powered .k{font-size:13px}.powered img{height:22px}
+""",
+}
+
+
 # ---- photo style: transparent builder cutout anchored bottom-right ----
 PHOTO_BASE = """
 .glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(120,89,254,.42),rgba(74,53,162,.18) 55%,rgba(0,0,0,0))}
@@ -376,6 +440,9 @@ for set_id, lead, rest, style in SETS:
             body = SWIRLCTA_BODY.format(tex=texture(kind), meko=MEKO, he=HE, cc=CC, lead=lead, rest=rest,
                                         urgent=URGENT, cta=START)
             layout = SWIRL_CSS[kind] + SWIRLCTA_BASE + SWIRLCTA_CSS[kind]
+        elif style == "swirlprize":
+            body = SWIRL_BODY.format(tex=texture(kind), meko=MEKO, he=HE, cc=CC, lead=lead, rest=rest) + "\n    " + PRIZE
+            layout = SWIRL_CSS[kind] + SWIRLPRIZE_BASE + SWIRLPRIZE_CSS[kind]
         elif style == "photo":
             body = PHOTO_BODY.format(meko=MEKO, he=HE, cc=CC, lead=lead, rest=rest)
             layout = PHOTO_BASE + PHOTO_CSS[kind]
