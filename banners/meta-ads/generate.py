@@ -19,7 +19,8 @@ BANNERS = os.path.dirname(HERE)
 SETS = [
     ("set1", "$10,000", "prize money for a project you would build anyway.", "robot"),
     ("set2", "Your AI agent isn’t dumb.", "It’s drowning in context.", "swirlcta"),
-    ("set4", "Not here to replace your agent.", "Here to pay you to build a better one.", "photoprize"),
+    ("set4", '<span class="nw">Not here to replace</span> <span class="nw">your agent.</span>',
+     '<span class="nw">Here to pay you</span> <span class="nw">to build a better one.</span>', "photoprize"),
     ("set3", 'Go from <span class="from">“I use AI”</span>', '<span class="line2">to <span class="goal">“I build AI agents.”</span></span>', "photo"),
 ]
 
@@ -373,31 +374,37 @@ PHOTOPRIZE_BASE = """
 .bgimg{position:absolute;background:url(../assets/builder-laptop-neon.jpg) center/cover no-repeat}
 .bgimg::after{content:'';position:absolute;inset:0}
 .hook{text-transform:none;letter-spacing:-.025em}
-.hook .lead{line-height:1.05}
-.hook .rest{line-height:1.02}
+.hook .lead{line-height:1.08;color:#e8e6ee}
+.hook .rest{line-height:1.04}
+.hook .nw{white-space:nowrap}
+.hook .rest::before{content:'';display:block;width:1.1em;height:.08em;margin:0 0 .32em;background:var(--lime);border-radius:99px}
 """
 PHOTOPRIZE_CSS = {
     "square": """
 .bgimg{left:330px;top:0;width:1080px;height:1080px}
-.bgimg::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 22%,rgba(0,0,0,.55) 42%,rgba(0,0,0,0) 62%),
+.bgimg::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.94) 26%,rgba(0,0,0,.6) 46%,rgba(0,0,0,0) 64%),
   linear-gradient(0deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 22%)}
-.hook{width:640px}
-.hook .lead{font-size:60px}
-.hook .rest{margin-top:16px;font-size:86px}
+.hook{top:296px;width:820px}
+.hook .lead{font-size:50px}
+.hook .rest{margin-top:32px;font-size:84px}
+.prizecard{top:690px}
 """,
     "landscape": """
 .bgimg{left:860px;top:0;width:1080px;height:1080px}
-.bgimg::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.85) 14%,rgba(0,0,0,.35) 34%,rgba(0,0,0,0) 52%),
+.bgimg::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.88) 16%,rgba(0,0,0,.35) 36%,rgba(0,0,0,0) 52%),
   linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 20%)}
-.hook{width:940px}
-.hook .lead{font-size:70px}
-.hook .rest{margin-top:18px;font-size:104px}
+.hook{top:318px;width:1000px}
+.hook .lead{font-size:56px}
+.hook .rest{margin-top:32px;font-size:96px}
+.prizecard{top:724px}
 """,
     "story": """
 .bgimg{left:-60px;top:820px;width:1260px;height:1260px}
 .bgimg::after{background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.7) 14%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 46%,rgba(0,0,0,.88) 58%,#000 72%)}
-.hook .lead{font-size:74px}
-.hook .rest{margin-top:20px;font-size:108px}
+.hook{top:540px;width:920px}
+.hook .lead{font-size:58px}
+.hook .rest{margin-top:34px;font-size:86px}
+.prizecard{top:1090px}
 """,
 }
 
