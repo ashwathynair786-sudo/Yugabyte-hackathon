@@ -381,26 +381,27 @@ PHOTOPRIZE_BASE = """
 """
 PHOTOPRIZE_CSS = {
     "square": """
-.bgimg{left:330px;top:0;width:1080px;height:1080px}
-.bgimg::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.94) 26%,rgba(0,0,0,.6) 46%,rgba(0,0,0,0) 64%),
-  linear-gradient(0deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 22%)}
+.bgimg{left:210px;top:0;width:1080px;height:1080px}
+.bgimg::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.82) 20%,rgba(0,0,0,.45) 38%,rgba(0,0,0,0) 54%),
+  linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 20%)}
 .hook{top:280px;width:820px}
 .hook .lead{font-size:50px}
 .hook .rest{margin-top:32px;font-size:84px}
 .prizecard{top:690px}
 """,
     "landscape": """
-.bgimg{left:860px;top:0;width:1080px;height:1080px}
-.bgimg::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.88) 16%,rgba(0,0,0,.35) 36%,rgba(0,0,0,0) 52%),
-  linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 20%)}
+.bgimg{left:840px;top:0;width:1080px;height:1080px}
+.bgimg::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.7) 12%,rgba(0,0,0,.2) 28%,rgba(0,0,0,0) 40%),
+  linear-gradient(0deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 18%)}
 .hook{top:300px;width:1000px}
 .hook .lead{font-size:56px}
 .hook .rest{margin-top:32px;font-size:96px}
 .prizecard{top:724px}
 """,
     "story": """
-.bgimg{left:-60px;top:820px;width:1260px;height:1260px}
-.bgimg::after{background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.7) 14%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 46%,rgba(0,0,0,.88) 58%,#000 72%)}
+.bgimg{left:0;top:900px;width:1080px;height:1080px}
+.bgimg::after{background:radial-gradient(ellipse 32% 18% at 17% 67%,rgba(0,0,0,.88) 0%,rgba(0,0,0,.6) 55%,rgba(0,0,0,0) 100%),
+  linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 14%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 56%,rgba(0,0,0,.35) 66%,rgba(0,0,0,.5) 80%,rgba(0,0,0,.3) 100%)}
 .hook{top:540px;width:920px}
 .hook .lead{font-size:58px}
 .hook .rest{margin-top:34px;font-size:86px}
