@@ -384,7 +384,7 @@ PHOTOPRIZE_CSS = {
 .bgimg{left:330px;top:0;width:1080px;height:1080px}
 .bgimg::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.94) 26%,rgba(0,0,0,.6) 46%,rgba(0,0,0,0) 64%),
   linear-gradient(0deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 22%)}
-.hook{top:296px;width:820px}
+.hook{top:280px;width:820px}
 .hook .lead{font-size:50px}
 .hook .rest{margin-top:32px;font-size:84px}
 .prizecard{top:690px}
@@ -393,7 +393,7 @@ PHOTOPRIZE_CSS = {
 .bgimg{left:860px;top:0;width:1080px;height:1080px}
 .bgimg::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.88) 16%,rgba(0,0,0,.35) 36%,rgba(0,0,0,0) 52%),
   linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 20%)}
-.hook{top:318px;width:1000px}
+.hook{top:300px;width:1000px}
 .hook .lead{font-size:56px}
 .hook .rest{margin-top:32px;font-size:96px}
 .prizecard{top:724px}
@@ -408,6 +408,47 @@ PHOTOPRIZE_CSS = {
 """,
 }
 
+
+HURRY = ('<p class="hurry"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" '
+         'stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'
+         'Hurry! Submissions close Jan 17</p>')
+REGISTER = '<a class="cta" href="#">Register now. It’s free. <span aria-hidden="true">&rarr;</span></a>'
+ACT2_BASE = """
+.act2{position:absolute;display:flex;flex-direction:column;align-items:flex-start}
+.act2 .row{display:flex;align-items:stretch}
+.act2 .prizecard{position:static}
+.hurry{margin:0;display:inline-flex;align-items:center;gap:.5em;font-family:var(--sans);font-weight:600;color:var(--white);letter-spacing:-.005em}
+.hurry svg{width:1.2em;height:1.2em;color:var(--lime);flex:none}
+.act2 .cta{justify-content:center;border-radius:.45em;box-shadow:0 .5em 1.4em rgba(95,70,205,.45)}
+"""
+ACT2_CSS = {
+    "square": """
+.act2{left:72px;top:640px;gap:22px}
+.act2 .row{gap:20px}
+.hurry{font-size:27px}
+.prizecard{font-size:22px;padding:14px 24px 14px 18px;gap:16px}
+.prizecard svg{width:42px;height:42px}
+.prizecard .pv{font-size:66px}
+.prizecard .pk{font-size:15px}
+.act2 .cta{font-size:25px;padding:0 28px}
+""",
+    "landscape": """
+.act2{left:110px;top:690px;gap:24px}
+.act2 .row{gap:22px}
+.hurry{font-size:30px}
+.prizecard{font-size:24px;padding:16px 28px 16px 20px;gap:18px}
+.prizecard svg{width:48px;height:48px}
+.prizecard .pv{font-size:74px}
+.prizecard .pk{font-size:17px}
+.act2 .cta{font-size:28px;padding:0 34px}
+""",
+    "story": """
+.act2{left:80px;top:900px;gap:26px}
+.act2 .row{flex-direction:column;align-items:stretch;gap:22px}
+.hurry{font-size:33px}
+.act2 .cta{font-size:34px;padding:26px 42px}
+""",
+}
 
 # ---- photo style: transparent builder cutout anchored bottom-right ----
 PHOTO_BASE = """
@@ -487,8 +528,10 @@ for set_id, lead, rest, style in SETS:
             body = SWIRL_BODY.format(tex=texture(kind), meko=MEKO, he=HE, cc=CC, lead=lead, rest=rest) + "\n    " + PRIZE
             layout = SWIRL_CSS[kind] + SWIRLPRIZE_BASE + SWIRLPRIZE_CSS[kind]
         elif style == "photoprize":
-            body = SWIRL_BODY.replace("{tex}", PHOTOBG).format(meko=MEKO, he=HE, cc=CC, lead=lead, rest=rest) + "\n    " + PRIZE
-            layout = SWIRL_CSS[kind] + SWIRLPRIZE_BASE + SWIRLPRIZE_CSS[kind] + PHOTOPRIZE_BASE + PHOTOPRIZE_CSS[kind]
+            body = (SWIRL_BODY.replace("{tex}", PHOTOBG).format(meko=MEKO, he=HE, cc=CC, lead=lead, rest=rest)
+                    + f'\n    <div class="act2">{HURRY}<div class="row">{PRIZE}{REGISTER}</div></div>')
+            layout = (SWIRL_CSS[kind] + SWIRLPRIZE_BASE + SWIRLPRIZE_CSS[kind] + PHOTOPRIZE_BASE + PHOTOPRIZE_CSS[kind]
+                      + ACT2_BASE + ACT2_CSS[kind])
         elif style == "photo":
             body = PHOTO_BODY.format(meko=MEKO, he=HE, cc=CC, lead=lead, rest=rest)
             layout = PHOTO_BASE + PHOTO_CSS[kind]
