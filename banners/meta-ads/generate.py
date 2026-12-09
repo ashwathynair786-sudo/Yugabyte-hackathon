@@ -12,7 +12,7 @@ BANNERS = os.path.dirname(HERE)
 # Each set: id, highlighted lead (lime), rest of the hook (white), style.
 #   style "robot": robot image + Claim your spot button
 #   style "swirl": brand fluid texture, ContextCon logo on top, no button
-#   style "swirlcta": swirl layout + urgency line and Start building free button
+#   style "swirlcta": swirl layout + urgency line and Start building for free! button
 #   style "swirlprize": swirl layout + a $10,000 prize pool card
 #   style "photoprize": builder photo background, sentence-case headline, prize card
 #   style "photo": builder cutout image bottom-right, ContextCon logo on top, no button
@@ -241,7 +241,7 @@ SWIRL_BODY = """
 
 # ---- swirlcta style: swirl layout with an urgency line and a CTA button ----
 URGENT = '<p class="urgent"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>Only a few days left to build</p>'
-START = '<a class="cta" href="#">Start building free <span aria-hidden="true">&rarr;</span></a>'
+START = '<a class="cta" href="#">Start building for free! <span aria-hidden="true">&rarr;</span></a>'
 
 SWIRLCTA_BASE = """
 .hook .lead{color:var(--white);line-height:1}
